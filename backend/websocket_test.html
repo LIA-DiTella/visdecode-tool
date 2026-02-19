@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WebSocket Rule Checking Test</title>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+    <h1>Real-time Rule Checking Test</h1>
+    <div id="status">Disconnected</div>
+    <div id="progress"></div>
+    <div id="violations"></div>
+    <button onclick="startRuleChecking()">Start Rule Checking</button>
+
+    <script>
+        let socket = null;
+
+        function connectWebSocket() {
+            socket = io('http://localhost:5000');
+            
+            socket.on('connect', function() {
+                document.getElementById('status').innerHTML = 'Connected to server';
+                console.log('Connected to server');
+            });
+            
+            socket.on('disconnect', function() {
+                document.getElementById('status').innerHTML = 'Disconnected from server';
+                console.log('Disconnected from server');
+            });
+            
+            socket.on('rule_checking_registered', function(data) {
+                console.log('Registered for rule updates:', data);
+                document.getElementById('status').innerHTML = 'Registered for rule checking updates';
+            });
+            
+            socket.on('rule_update', function(data) {
+                console.log('Rule update received:', data);
+                
+                switch(data.type) {
+                    case 'progress':
+                        updateProgress(data.current, data.total, data.checking_rule);
+                        break;
+                    case 'violation_found':
+                        addViolationToUI(data.rule_data);
+                        break;
+                    case 'complete':
+                        showCheckingComplete(data.total_violations);
+                        socket.disconnect(); // Close connection when done
+                        break;
+                }
+            });
+        }
+
+        function startRuleChecking() {
+            if (!socket) {
+                connectWebSocket();
+            }
+            
+            // Register for rule checking with a test session ID
+            socket.emit('start_rule_checking', { 
+                session_id: 'test-session-123' 
+            });
+
+            // Simulate calling the improve_code endpoint
+            // In real usage, this would be your actual API call
+            console.log('Would call /improve_code endpoint with session_id: test-session-123');
+        }
+
+        function updateProgress(current, total, checkingRule) {
+            const progressDiv = document.getElementById('progress');
+            progressDiv.innerHTML = `
+                <div>Progress: ${current}/${total}</div>
+                <div>Checking: ${checkingRule}</div>
+                <div style="width: 100%; background-color: #f0f0f0; border-radius: 5px;">
+                    <div style="width: ${(current/total)*100}%; height: 20px; background-color: #4CAF50; border-radius: 5px;"></div>
+                </div>
+            `;
+        }
+
+        function addViolationToUI(ruleData) {
+            const violationsDiv = document.getElementById('violations');
+            const violationElement = document.createElement('div');
+            violationElement.style.cssText = 'border: 1px solid #red; padding: 10px; margin: 5px; background-color: #ffebee;';
+            violationElement.innerHTML = `
+                <h4>Rule Violation Found!</h4>
+                <p><strong>Rule:</strong> ${ruleData.rule_name}</p>
+                <p><strong>Tooltip:</strong> ${ruleData.tooltip}</p>
+                <p><strong>Justification:</strong> ${ruleData.justification}</p>
+            `;
+            violationsDiv.appendChild(violationElement);
+        }
+
+        function showCheckingComplete(totalViolations) {
+            const progressDiv = document.getElementById('progress');
+            progressDiv.innerHTML = `
+                <div style="color: green; font-weight: bold;">
+                    ✅ Rule checking complete! Found ${totalViolations} violations.
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

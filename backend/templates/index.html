@@ -1,0 +1,116 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Upload an Image</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f4f4f9;
+        color: #333;
+      }
+
+      h1 {
+        text-align: center;
+        color: #333;
+        margin-top: 40px;
+      }
+
+      form {
+        max-width: 500px;
+        margin: 40px auto;
+        padding: 20px;
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      input[type="file"] {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 20px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+
+      input[type="submit"] {
+        width: 100%;
+        padding: 10px;
+        background-color: #007BFF;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+
+      input[type="submit"]:hover {
+        background-color: #0056b3;
+      }
+
+      /* Loading overlay styles */
+      #loading-overlay {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100vw; height: 100vh;
+        background-color: rgba(255, 255, 255, 0.8);
+        z-index: 1000;
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-size: 18px;
+        color: #333;
+      }
+
+      .spinner {
+        border: 6px solid #f3f3f3;
+        border-top: 6px solid #007BFF;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        animation: spin 1s linear infinite;
+        margin-bottom: 10px;
+      }
+
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Upload an image</h1>
+
+    <!-- Loading overlay -->
+    <div id="loading-overlay">
+      <div class="spinner"></div>
+      <p>Uploading image, please wait...</p>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" id="upload-form">
+      <input type="file" name="image" accept="image/*">
+      <input type="submit" value="Upload">
+    </form>
+    <h1>Or enter your code</h1>
+      <!-- Existing image upload form remains unchanged -->
+
+      <!-- New code input form -->
+      <form method="post" action="{{ url_for('submit_code_directly') }}">
+        <textarea name="user_code" rows="15" style="width: 100%; font-family: monospace;" placeholder="Paste your matplotlib code here..."></textarea>
+        <input type="submit" value="Submit Code">
+      </form>
+
+
+    <script>
+      const form = document.getElementById('upload-form');
+      const loadingOverlay = document.getElementById('loading-overlay');
+
+      form.addEventListener('submit', function () {
+        loadingOverlay.style.display = 'flex';
+      });
+    </script>
+  </body>
+</html>

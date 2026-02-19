@@ -1,0 +1,58 @@
+{
+  "non_colorblind_friendly_palette": {
+    "conditions": "Flag when the color palette includes hues known to be problematic for colorblind viewers, such as bright red (#FF0000), green (#00FF00), cyan (#00FFFF), or magenta (#FF00FF). Detect via explicit color lists or hex codes in arguments like color= or colors=. Applies when 2 or more problematic colors are used in one chart.",
+    "tooltip": "Use a colorblind-safe palette.",
+    "explanation": "Red–green and cyan–magenta combinations are indistinguishable for many colorblind viewers.",
+    "severity": 3,
+    "source": "Ware, Colin. Information Visualization: Perception for Design (2013)"
+  },
+  "weak_marker_shapes": {
+    "conditions": "Flag when marker shapes include thin or ambiguous glyphs ('+', 'x', '*') that are perceptually weaker than solid shapes.",
+    "tooltip": "Prefer solid, distinct marker shapes.",
+    "explanation": "Thin shapes are harder to see and distinguish, especially in dense plots.",
+    "severity": 1,
+    "source": "Cleveland, William S. & McGill, Robert. Graphical Perception (1984)"
+  },
+  "area_with_log_scale": {
+    "conditions": "Flag when plt.fill_between() or ax.fill_between() is used while either axis (x or y) is log-scaled via ax.set_xscale('log') or ax.set_yscale('log'). In this case, the area chart uses fill_between along a log-scaled axis, which distorts perceived differences in area magnitude.",
+    "tooltip": "Avoid area fills with log scales.",
+    "explanation": "Area perception is nonlinear; combining it with a logarithmic scale exaggerates differences and misleads readers.",
+    "severity": 3,
+    "source": "Munzner, Tamara. Visualization Analysis and Design (2014)"
+  }
+  ,"missing_data_annotations": {
+    "conditions": "Flag when grouped bar charts compare categories but do not display value labels or annotations (e.g., plt.text() missing) despite bars representing distinct magnitudes. Detect plt.bar() usage without accompanying text annotations.",
+    "tooltip": "Add value labels to grouped bars.",
+    "explanation": "Readers must estimate bar heights visually; small differences become ambiguous without labels.",
+    "severity": 2,
+    "source": "Cairo, Alberto. The Truthful Art (2016)"
+  },
+  "overlapping_histograms_without_edges": {
+    "conditions": "Flag when multiple ax.hist() calls overlap (alpha < 1) but bars lack edgecolor specification. Detect two or more hist() calls with same bins, overlapping colors, and no edgecolor argument.",
+    "tooltip": "Add outlines when histograms overlap.",
+    "explanation": "Overlapping filled histograms without outlines make category boundaries ambiguous.",
+    "severity": 2,
+    "source": "Cleveland, William S. & McGill, Robert. Graphical Perception (1984)"
+  },
+  "low_alpha_overlap_confusion": {
+    "conditions": "Flag when multiple translucent histograms (alpha between 0.4–0.7) share similar color hues (e.g., blue vs red) and overlap significantly on the same bins. Detect overlapping hist() calls with alpha in [0.4, 0.7] and distinct but potentially blending colors.",
+    "tooltip": "Increase contrast or use outlines for overlapping fills.",
+    "explanation": "Semi-transparent overlapping colors blend unpredictably, especially for red–blue hues, making distributions hard to separate.",
+    "severity": 2,
+    "source": "Ware, Colin. Information Visualization: Perception for Design (2013)"
+  },
+  "excessive_label_fontsize": {
+    "conditions": "Flag when axis or tick label font sizes are disproportionately large relative to figure size (fontsize>=18 with figsize smaller than (12,8)). Detect set_xlabel(), set_ylabel(), or tick_params() with fontsize>=18 in medium plots.",
+    "tooltip": "Use proportional label sizing.",
+    "explanation": "Oversized labels can dominate visual space and unbalance composition.",
+    "severity": 1,
+    "source": "Cleveland, William S. & McGill, Robert. Graphical Perception (1984)"
+  },
+  "missing_gridlines": {
+    "conditions": "Flag when ax.grid() is not called and the chart uses continuous quantitative axes (line, bar, or scatter). Detect figures without any grid(True) or ax.grid(True) invocation.",
+    "tooltip": "Add light gridlines for readability.",
+    "explanation": "Gridlines help viewers trace values along quantitative axes and improve numeric comparisons.",
+    "severity": 1,
+    "source": "Few, Stephen. Show Me the Numbers (2012)"
+  }
+}
