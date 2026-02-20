@@ -1,4 +1,6 @@
-# VisDecode Webpage
+<p align="center">
+  <img src="logo.png" width="850"/>
+</p>
 
 A web application for analyzing and improving data visualization code using AI-powered assistance. VisDecode helps users upload chart images, decode them into code, and provides intelligent feedback on visualization best practices.
 
