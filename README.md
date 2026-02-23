@@ -2,20 +2,21 @@
   <img src="logo.png" width="850"/>
 </p>
 
-Visdecode is a web application for analyzing and improving data visualization code using AI-powered assistance. VisDecode helps users upload chart images, decode them into code, and provides intelligent feedback on visualization best practices.
+<p align="center">
+  Visdecode is a web application for analyzing and improving data visualization code using AI-powered assistance. VisDecode helps users upload chart images, decode them into code, and provides intelligent feedback on visualization best practices.
+</p>
 
 <p align="center">
-  <img src="demo.gif" width="700"/>
+  <img src="demo.gif" width="300"/>
 </p>
 
 ## Features
 
-- 🖼️ **Image Upload & Processing**: Upload chart images for automated code generation
-- 🤖 **AI-Powered Analysis**: Leverages Ollama's Gemma 3 (27B) model for intelligent code suggestions
-- 📊 **Interactive Code Editor**: Built-in Monaco editor for real-time code editing
-- ✅ **Rule Checking**: Automatic validation against visualization best practices
-- 🔄 **Real-time Updates**: WebSocket-based communication for live feedback
-- 🔐 **Google Authentication**: Secure login with Google OAuth
+- 🖼️ **Image Upload & Processing**: Upload chart images for automated code generation  
+- 🤖 **AI-Powered Analysis**: Leverages Ollama's Gemma 3 (27B) model  
+- 📊 **Interactive Code Editor**: Monaco-based real-time editing  
+- ✅ **Rule Checking**: Validation against best practices  
+- 🔄 **Real-time Updates**: WebSocket live feedback  
 
 ## Tech Stack
 
